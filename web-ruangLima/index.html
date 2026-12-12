@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ruangLima coffee - Ngopi Enak Gak Harus Mahal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes slideInUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-toast {
+            animation: slideInUp 0.45s ease-out forwards;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-gray-800 font-sans pb-16">
+
+    <!-- 1. TOP BAR STATUS TOKO & PROMO ONLINE (REAL-TIME DARI DATABASE) -->
+    <div id="store-banner" class="bg-gray-800 text-white text-center py-2.5 px-4 text-xs sm:text-sm font-semibold transition-all duration-300 sticky top-0 z-50 shadow-md">
+        ⏳ Memuat status toko ruangLima coffee...
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-black tracking-wider text-amber-900">
+                    ruangLima coffee <span class="text-xs font-normal bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Medan</span>
+                </h1>
+                <p class="text-xs text-gray-500">Ngopi enak gak harus mahal</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#promo-shop" class="hidden sm:inline-block text-sm font-semibold text-orange-600 hover:text-orange-700">Promo ShopeeFood</a>
+                <a href="#menu" class="hidden sm:inline-block text-sm font-semibold text-amber-900 hover:text-amber-600">Menu</a>
+                <a href="https://www.instagram.com/ruanglima_coffee?avpt=MWlibXFwOGdqbnVjag==" target="_blank" class="bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1">
+                    📸 Instagram
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION & PROFIL TOKO -->
+    <section id="profil" class="max-w-4xl mx-auto px-4 py-6">
+        <div class="bg-white rounded-2xl shadow-md p-6 md:p-8 border border-amber-100 text-center">
+            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">100% Arabica Medan</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-amber-900 mt-3 mb-3">ruangLima coffee</h2>
+            <p class="text-gray-600 max-w-xl mx-auto mb-6 text-sm md:text-base leading-relaxed">
+                Menyajikan kopi full Arabica pilihan dan matcha creamy dengan harga ramah di kantong. Pesan langsung di tempat atau nikmati beragam promo hemat lewat toko online kami di ShopeeFood!
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-3">
+                <a id="hero-shopee-btn" href="https://shopee.co.id/universal-link/now-food/shop/23502213?deep_and_deferred=1&shareChannel=copy_link" target="_blank" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+                    🛍️ Pesan & Klaim Promo di ShopeeFood
+                </a>
+                <a href="https://www.instagram.com/ruanglima_coffee?avpt=MWlibXFwOGdqbnVjag==" target="_blank" class="bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-semibold px-6 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+                    ✨ Follow Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SECTION KHUSUS PROMO TOKO ONLINE (SHOPEEFOOD) -->
+    <section id="promo-shop" class="max-w-4xl mx-auto px-4 py-2">
+        <div class="bg-gradient-to-r from-orange-500 to-amber-600 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <span class="bg-white text-orange-600 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wide">
+                        🎉 Info Promo Toko Online
+                    </span>
+                    <h3 class="text-2xl font-black mt-3">Semua Promo Bisa Diklaim di ShopeeFood!</h3>
+                    <p id="teks-promo-utama" class="text-orange-100 text-sm mt-1.5 max-w-lg leading-relaxed">
+                        Lagi mager keluar? Cek toko online <strong>ruangLima coffee</strong> di ShopeeFood sekarang! Tersedia diskon menu spesial & voucher potongan ongkir yang otomatis bisa kamu ambil saat checkout.
+                    </p>
+                    <ul class="mt-3 text-xs sm:text-sm space-y-1 text-white font-medium">
+                        <li>✅ <strong>Coffee & Non-Coffee Series</strong> — Harga Mulai Rp 15.000</li>
+                        <li>✅ <strong>Special RVC, Butterscotch, Salt Caramel & Orange Peach</strong> — Rp 18.000</li>
+                        <li>✅ <strong>Voucher Diskon Toko Online</strong> — Klaim langsung di aplikasi ShopeeFood</li>
+                    </ul>
+                </div>
+                <div class="shrink-0 text-center bg-white/15 backdrop-blur-sm p-4 rounded-xl border border-white/25 w-full md:w-auto">
+                    <p class="text-xs uppercase tracking-wider text-orange-100 font-semibold">Khusus Pembelian Online</p>
+                    <p class="text-xl font-black my-1">DISKON & VOUCHER</p>
+                    <a id="promo-card-btn" href="https://shopee.co.id/universal-link/now-food/shop/23502213?deep_and_deferred=1&shareChannel=copy_link" target="_blank" class="mt-2 inline-block w-full bg-white text-orange-600 hover:bg-orange-50 font-extrabold text-sm px-5 py-2.5 rounded-xl shadow transition">
+                        Buka ShopeeFood →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KATALOG MENU DENGAN FILTER KATEGORI -->
+    <section id="menu" class="max-w-4xl mx-auto px-4 py-8">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-4">
+            <div>
+                <h3 class="text-2xl font-bold text-amber-900">✨ Daftar Menu ruangLima</h3>
+                <p class="text-xs text-gray-500">Keterangan: <strong>C/H</strong> = Cold / Hot • <strong>C</strong> = Cold Only</p>
+            </div>
+            <span id="jumlah-menu" class="self-start sm:self-auto text-xs bg-amber-200 text-amber-900 font-bold px-3 py-1 rounded-full"></span>
+        </div>
+
+        <!-- TOMBOL FILTER KATEGORI -->
+        <div id="category-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-2">
+            <button data-kategori="Best Seller" onclick="filterMenu('Best Seller')" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-amber-900 text-white shadow-sm transition">
+                🔥 Best Seller
+            </button>
+            <button data-kategori="Coffee Series" onclick="filterMenu('Coffee Series')" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-white text-amber-900 border border-amber-200 hover:bg-amber-100 transition">
+                ☕ Coffee Series
+            </button>
+            <button data-kategori="ruangLima Series" onclick="filterMenu('ruangLima Series')" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-white text-amber-900 border border-amber-200 hover:bg-amber-100 transition">
+                ⭐ ruangLima Series
+            </button>
+            <button data-kategori="Latte Coffee Series" onclick="filterMenu('Latte Coffee Series')" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-white text-amber-900 border border-amber-200 hover:bg-amber-100 transition">
+                🥛 Latte Coffee Series
+            </button>
+            <button data-kategori="Non Coffee" onclick="filterMenu('Non Coffee')" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-white text-amber-900 border border-amber-200 hover:bg-amber-100 transition">
+                🍵 Non Coffee
+            </button>
+        </div>
+        
+        <div id="menu-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Otomatis terisi dari JavaScript -->
+        </div>
+    </section>
+
+    <!-- PANEL ADMIN PEMILIK TOKO (TERKUNCI PIN) -->
+    <section id="admin-panel" class="hidden max-w-4xl mx-auto px-4 py-4">
+        <div class="bg-gray-900 text-white rounded-2xl p-6 shadow-xl border border-gray-700">
+            <div class="flex justify-between items-center mb-4 border-b border-gray-700 pb-3">
+                <h4 class="font-bold text-amber-400 text-base">🔐 Panel Kontrol Pemilik (Live Database)</h4>
+                <button onclick="tutupAdmin()" class="text-xs bg-gray-800 px-3 py-1 rounded-lg text-gray-300 hover:text-white">Tutup ✕</button>
+            </div>
+            
+            <div class="mb-5">
+                <label class="block text-xs font-semibold text-gray-300 mb-2">1. Klik Status Toko (Langsung berubah di HP semua pelanggan):</label>
+                <div class="flex flex-wrap gap-2">
+                    <button id="btn-buka" onclick="kirimStatusKeDatabase('BUKA')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow transition">
+                        🟢 SET TOKO BUKA
+                    </button>
+                    <button id="btn-promo" onclick="kirimStatusKeDatabase('PROMO')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white shadow transition">
+                        🔥 SET PROMO ONLINE AKTIF
+                    </button>
+                    <button id="btn-tutup" onclick="kirimStatusKeDatabase('TUTUP')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow transition">
+                        🔴 SET TOKO TUTUP
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-2">2. Ubah Teks Pengumuman Promo Hari Ini (Opsional):</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="input-pesan-promo" placeholder="Cth: Diskon 30% khusus hari Jumat di ShopeeFood!" class="flex-1 text-gray-900 text-xs px-3 py-2.5 rounded-lg">
+                    <button onclick="simpanTeksPromoCustom()" class="bg-amber-500 hover:bg-amber-600 text-gray-900 font-bold text-xs px-4 py-2.5 rounded-lg transition">
+                        💾 Update Teks Promo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="max-w-4xl mx-auto px-4 mt-8 pt-6 border-t border-amber-200 text-center text-xs text-gray-500">
+        <p>© 2026 ruangLima coffee Medan • Semua promo online tersedia di ShopeeFood.</p>
+        <button onclick="bukaPanelAdmin()" class="mt-3 text-gray-400 hover:text-amber-800 underline">
+            🔒 Login Pemilik Toko
+        </button>
+    </footer>
+
+    <!-- 3. POP-UP NOTIFIKASI OTOMATIS SAAT PENGUNJUNG MEMBUKA WEB -->
+    <div id="visitor-toast" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 bg-white rounded-2xl shadow-2xl border-2 p-4 z-50 hidden animate-toast">
+        <div class="flex items-start gap-3">
+            <div id="toast-icon" class="text-2xl mt-0.5">🔔</div>
+            <div class="flex-1">
+                <div class="flex justify-between items-center">
+                    <h5 id="toast-title" class="font-extrabold text-sm text-gray-900">Pemberitahuan Toko</h5>
+                    <button onclick="tutupNotifikasi()" class="text-gray-400 hover:text-gray-700 text-sm font-bold px-1">✕</button>
+                </div>
+                <p id="toast-message" class="text-xs text-gray-600 mt-1 leading-relaxed"></p>
+                
+                <div id="toast-promo-box" class="mt-2 bg-orange-50 border border-orange-200 rounded-lg p-2 text-[11px] text-orange-800 font-medium">
+                    🛍️ <strong>Info Promo Online:</strong> Semua promo & voucher diskon dapat diambil dengan membeli lewat <strong>ShopeeFood</strong>!
+                </div>
+
+                <div class="mt-3 flex items-center gap-2">
+                    <a id="toast-cta" href="https://shopee.co.id/universal-link/now-food/shop/23502213?deep_and_deferred=1&shareChannel=copy_link" target="_blank" class="text-xs font-bold text-white bg-orange-500 hover:bg-orange-600 px-3.5 py-2 rounded-lg transition shadow-sm">
+                        Ambil Promo di ShopeeFood
+                    </a>
+                    <button onclick="tutupNotifikasi()" class="text-xs text-gray-500 hover:text-gray-800 px-2 py-1.5">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+        const PENGATURAN_TOKO = {
+            pinAdmin: "1234",
+            linkShopeeFood: "https://shopee.co.id/universal-link/now-food/shop/23502213?deep_and_deferred=1&shareChannel=copy_link",
+            
+            pesanBuka: "🟢 TOKO BUKA! Yuk merapat atau pesan online di ShopeeFood (Semua promo bisa diklaim di ShopeeFood!).",
+            pesanPromoDefault: "🔥 PROMO TOKO ONLINE AKTIF! Klaim diskon & voucher ruangLima coffee sekarang lewat ShopeeFood!",
+            pesanTutup: "🔴 TOKO SEDANG TUTUP. Kami akan segera buka kembali. Nantikan promo berikutnya di ShopeeFood!"
+        };
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA48kL0EYGojf3pYQ_gNVcUeFp6WzJ72e8",
+            authDomain: "ruang-lima-coffee.firebaseapp.com",
+            databaseURL: "https://ruang-lima-coffee-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "ruang-lima-coffee",
+            storageBucket: "ruang-lima-coffee.firebasestorage.app",
+            messagingSenderId: "1014957566521",
+            appId: "1:1014957566521:web:47223819c8fa85726abbe8"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // CARA UBAH GAMBAR: Ganti teks di dalam `gambar: "..."` dengan nama file foto kamu
+        // (misal: "sanger.jpg") lalu letakkan file fotonya di folder yang sama dengan index.html.
+        // Set `bestSeller: true` untuk menu yang ingin muncul di tab Best Seller.
+        const DAFTAR_MENU = [
+            // --- COFFEE SERIES ---
+            {
+                nama: "Blackberry",
+                kategori: "Coffee Series",
+                bestSeller: true,
+                varian: "Cold (C)",
+                harga: "Rp 15.000",
+                deskripsi: "Americano strawberry yang segar dengan racikan kopi pilihan.",
+                gambar: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Peachcano",
+                kategori: "Coffee Series",
+                bestSeller: false,
+                varian: "Cold (C)",
+                harga: "Rp 15.000",
+                deskripsi: "Americano peach yang menyegarkan dengan sentuhan buah manis.",
+                gambar: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Applecano Manis",
+                kategori: "Coffee Series",
+                bestSeller: false,
+                varian: "Cold (C)",
+                harga: "Rp 15.000",
+                deskripsi: "Perpaduan Americano dengan perasa apel manis yang segar.",
+                gambar: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Orange Peach",
+                kategori: "Coffee Series",
+                bestSeller: true,
+                varian: "Cold (C)",
+                harga: "Rp 18.000",
+                deskripsi: "Perpaduan jus jeruk dengan syrup peach yang ditambahkan single espresso.",
+                gambar: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80"
+            },
+
+            // --- RUANGLIMA SERIES ---
+            {
+                nama: "Americano",
+                kategori: "ruangLima Series",
+                bestSeller: false,
+                varian: "Cold / Hot (C/H)",
+                harga: "Rp 15.000",
+                deskripsi: "Kopi hitam klasik ruangLima, tersedia dingin maupun panas (C/H).",
+                gambar: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Sanger",
+                kategori: "ruangLima Series",
+                bestSeller: true,
+                varian: "Cold / Hot (C/H)",
+                harga: "Rp 15.000",
+                deskripsi: "Sanger khas dengan racikan pas ruangLima, tersedia dingin maupun panas (C/H).",
+                gambar: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Cold Brew",
+                kategori: "ruangLima Series",
+                bestSeller: false,
+                varian: "Cold Only (C)",
+                harga: "Rp 15.000",
+                deskripsi: "Kopi seduh dingin yang halus dan menyegarkan, tersedia dingin (C).",
+                gambar: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80"
+            },
+
+            // --- LATTE COFFEE SERIES ---
+            {
+                nama: "Special RVC",
+                kategori: "Latte Coffee Series",
+                bestSeller: true,
+                varian: "Cold / Hot (C/H)",
+                harga: "Rp 18.000",
+                deskripsi: "Menu latte spesial racikan ruangLima, tersedia dingin maupun panas (C/H).",
+                gambar: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Kosuren",
+                kategori: "Latte Coffee Series",
+                bestSeller: true,
+                varian: "Cold / Hot (C/H)",
+                harga: "Rp 15.000",
+                deskripsi: "Kopi susu aren creamy andalan, tersedia dingin maupun panas (C/H).",
+                gambar: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Butterscotch",
+                kategori: "Latte Coffee Series",
+                bestSeller: false,
+                varian: "Cold / Hot (C/H)",
+                harga: "Rp 18.000",
+                deskripsi: "Latte lembut dengan cita rasa butterscotch, tersedia dingin maupun panas (C/H).",
+                gambar: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Salt Caramel",
+                kategori: "Latte Coffee Series",
+                bestSeller: false,
+                varian: "Cold / Hot (C/H)",
+                harga: "Rp 18.000",
+                deskripsi: "Perpaduan karamel dan sentuhan gurih garam, tersedia dingin maupun panas (C/H).",
+                gambar: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Dirty Matcha",
+                kategori: "Latte Coffee Series",
+                bestSeller: false,
+                varian: "Cold / Hot (C/H)",
+                harga: "Rp 15.000",
+                deskripsi: "Matcha creamy dipadukan dengan espresso, tersedia dingin maupun panas (C/H).",
+                gambar: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Strawberry Latte",
+                kategori: "Latte Coffee Series",
+                bestSeller: false,
+                varian: "Cold / Hot (C/H)",
+                harga: "Rp 15.000",
+                deskripsi: "Latte dengan rasa strawberry yang manis segar, tersedia dingin maupun panas (C/H).",
+                gambar: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80"
+            },
+
+            // --- NON COFFEE ---
+            {
+                nama: "Matcha Latte",
+                kategori: "Non Coffee",
+                bestSeller: true,
+                varian: "Cold / Hot (C/H)",
+                harga: "Rp 15.000",
+                deskripsi: "Matcha creamy pilihan tanpa kopi, tersedia dingin maupun panas (C/H).",
+                gambar: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Berry Matcha",
+                kategori: "Non Coffee",
+                bestSeller: false,
+                varian: "Cold Only (C)",
+                harga: "Rp 15.000",
+                deskripsi: "Perpaduan rasa berry segar dan matcha creamy, tersedia dingin (C).",
+                gambar: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Strawberry Milk",
+                kategori: "Non Coffee",
+                bestSeller: false,
+                varian: "Cold Only (C)",
+                harga: "Rp 15.000",
+                deskripsi: "Susu segar dengan rasa strawberry yang manis creamy, tersedia dingin (C).",
+                gambar: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Taro",
+                kategori: "Non Coffee",
+                bestSeller: false,
+                varian: "Cold / Hot (C/H)",
+                harga: "Rp 15.000",
+                deskripsi: "Minuman taro lembut dan manis pas, tersedia dingin maupun panas (C/H).",
+                gambar: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Lemon Tea",
+                kategori: "Non Coffee",
+                bestSeller: false,
+                varian: "Cold / Hot (C/H)",
+                harga: "Rp 15.000",
+                deskripsi: "Teh lemon segar pelepas dahaga, tersedia dingin maupun panas (C/H).",
+                gambar: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                nama: "Sweet Apple",
+                kategori: "Non Coffee",
+                bestSeller: false,
+                varian: "Cold / Hot (C/H)",
+                harga: "Rp 15.000",
+                deskripsi: "Minuman rasa apel manis yang segar, tersedia dingin maupun panas (C/H).",
+                gambar: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        let kategoriAktif = 'Best Seller';
+
+        window.filterMenu = function(kategori) {
+            kategoriAktif = kategori;
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if (btn.dataset.kategori === kategori) {
+                    btn.className = "filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-amber-900 text-white shadow-sm transition";
+                } else {
+                    btn.className = "filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-white text-amber-900 border border-amber-200 hover:bg-amber-100 transition";
+                }
+            });
+            renderMenu();
+        };
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            const jumlahMenu = document.getElementById('jumlah-menu');
+            container.innerHTML = '';
+
+            const menuTersaring = kategoriAktif === 'Best Seller'
+                ? DAFTAR_MENU.filter(item => item.bestSeller)
+                : DAFTAR_MENU.filter(item => item.kategori === kategoriAktif);
+
+            jumlahMenu.innerText = `${menuTersaring.length} Menu`;
+
+            menuTersaring.forEach((item) => {
+                container.innerHTML += `
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden border border-amber-100 flex flex-col justify-between hover:shadow-md transition">
+                    <div class="h-44 bg-amber-200 relative overflow-hidden group">
+                        <img src="${item.gambar}" alt="${item.nama}" onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <span class="absolute top-3 left-3 bg-black/65 text-white px-3 py-1 rounded-full text-[11px] font-semibold backdrop-blur-sm">${item.kategori}</span>
+                        <span class="absolute bottom-3 right-3 bg-amber-900/90 text-amber-100 px-2.5 py-0.5 rounded-md text-[11px] font-bold shadow">${item.varian}</span>
+                    </div>
+                    <div class="p-5 flex-1">
+                        <div class="flex justify-between items-start gap-2">
+                            <h4 class="text-lg font-extrabold text-gray-900">${item.nama}</h4>
+                        </div>
+                        <p class="text-gray-600 text-xs sm:text-sm mt-1.5 leading-relaxed">${item.deskripsi}</p>
+                    </div>
+                    <div class="bg-amber-50 px-5 py-3 flex justify-between items-center border-t border-amber-100">
+                        <div>
+                            <span class="text-[10px] text-gray-500 block">Harga</span>
+                            <span class="text-lg font-black text-amber-800">${item.harga}</span>
+                        </div>
+                        <a href="${PENGATURAN_TOKO.linkShopeeFood}" target="_blank" class="text-xs bg-orange-500 hover:bg-orange-600 text-white font-bold px-3.5 py-2 rounded-lg transition shadow-sm">
+                            Pesan ShopeeFood
+                        </a>
+                    </div>
+                </div>
+                `;
+            });
+        }
+
+        window.bukaPanelAdmin = function() {
+            const inputPin = prompt("Masukkan PIN Pemilik Toko ruangLima:");
+            if (inputPin === PENGATURAN_TOKO.pinAdmin) {
+                document.getElementById('admin-panel').classList.remove('hidden');
+            } else if (inputPin !== null) {
+                alert("PIN salah! Akses ditolak.");
+            }
+        };
+
+        window.tutupAdmin = function() {
+            document.getElementById('admin-panel').classList.add('hidden');
+        };
+
+        window.tutupNotifikasi = function() {
+            document.getElementById('visitor-toast').classList.add('hidden');
+        };
+
+        window.kirimStatusKeDatabase = function(statusBaru) {
+            update(ref(db, 'statusToko'), {
+                kondisi: statusBaru,
+                waktuUpdate: new Date().toISOString()
+            }).then(() => {
+                alert("Berhasil! Status toko diubah menjadi " + statusBaru + " untuk semua pengunjung.");
+            }).catch((err) => {
+                alert("Gagal menghubungi database: " + err.message);
+            });
+        };
+
+        window.simpanTeksPromoCustom = function() {
+            const teksBaru = document.getElementById('input-pesan-promo').value.trim();
+            if (!teksBaru) return alert("Ketik teks promonya terlebih dahulu.");
+
+            update(ref(db, 'statusToko'), {
+                kondisi: 'PROMO',
+                teksPromo: teksBaru
+            }).then(() => {
+                alert("Teks promo berhasil diperbarui secara live!");
+                document.getElementById('input-pesan-promo').value = '';
+            }).catch((err) => {
+                alert("Gagal memperbarui teks promo: " + err.message);
+            });
+        };
+
+        function terapkanTampilanStatus(status, teksPromoAktif) {
+            const banner = document.getElementById('store-banner');
+            const toast = document.getElementById('visitor-toast');
+            const toastIcon = document.getElementById('toast-icon');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+            const toastPromoBox = document.getElementById('toast-promo-box');
+            const toastCta = document.getElementById('toast-cta');
+
+            banner.className = "text-white text-center py-2.5 px-4 text-xs sm:text-sm font-semibold transition-all duration-300 sticky top-0 z-50 shadow-md";
+            toast.classList.remove('border-emerald-500', 'border-orange-500', 'border-rose-500');
+
+            if (status === 'BUKA') {
+                banner.classList.add('bg-emerald-600');
+                banner.innerText = PENGATURAN_TOKO.pesanBuka;
+
+                toast.classList.add('border-emerald-500');
+                toastIcon.innerText = "🟢";
+                toastTitle.innerText = "ruangLima coffee Sudah BUKA!";
+                toastMessage.innerText = "Kami siap melayani pesananmu hari ini. Semua promo diskon bisa diambil jika membeli lewat ShopeeFood!";
+                toastPromoBox.style.display = "block";
+                toastCta.style.display = "inline-block";
+
+            } else if (status === 'PROMO') {
+                const pesanPromo = teksPromoAktif || PENGATURAN_TOKO.pesanPromoDefault;
+                banner.classList.add('bg-orange-600');
+                banner.innerText = pesanPromo;
+
+                toast.classList.add('border-orange-500');
+                toastIcon.innerText = "🔥";
+                toastTitle.innerText = "Ada Promo di Toko Online!";
+                toastMessage.innerText = pesanPromo;
+                toastPromoBox.style.display = "block";
+                toastCta.style.display = "inline-block";
+
+            } else if (status === 'TUTUP') {
+                banner.classList.add('bg-rose-600');
+                banner.innerText = PENGATURAN_TOKO.pesanTutup;
+
+                toast.classList.add('border-rose-500');
+                toastIcon.innerText = "🔴";
+                toastTitle.innerText = "Maaf, Toko Sedang TUTUP";
+                toastMessage.innerText = PENGATURAN_TOKO.pesanTutup;
+                toastPromoBox.style.display = "none";
+                toastCta.style.display = "none";
+            }
+
+            toast.classList.remove('hidden');
+        }
+
+        document.getElementById('hero-shopee-btn').href = PENGATURAN_TOKO.linkShopeeFood;
+        document.getElementById('promo-card-btn').href = PENGATURAN_TOKO.linkShopeeFood;
+        document.getElementById('toast-cta').href = PENGATURAN_TOKO.linkShopeeFood;
+        renderMenu();
+
+        onValue(ref(db, 'statusToko'), (snapshot) => {
+            const data = snapshot.val();
+            if (data && data.kondisi) {
+                terapkanTampilanStatus(data.kondisi, data.teksPromo);
+            } else {
+                terapkanTampilanStatus('PROMO', PENGATURAN_TOKO.pesanPromoDefault);
+            }
+        }, (error) => {
+            console.error("Firebase read error:", error);
+            terapkanTampilanStatus('PROMO', PENGATURAN_TOKO.pesanPromoDefault);
+        });
+    </script>
+</body>
+</html>
