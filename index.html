@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ruangLima coffee - Profil & Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF7F5;
+            color: #18181B;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white pb-20">
+
+    <!-- 1. TOP BAR STATUS TOKO (REAL-TIME DARI FIREBASE) -->
+    <div id="store-banner" class="bg-zinc-900 text-white text-center py-2.5 px-4 text-xs sm:text-sm font-semibold sticky top-0 z-50 shadow-md transition-all duration-300">
+        ⏳ Memuat status toko ruangLima coffee...
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="bg-[#FAF7F5]/95 backdrop-blur border-b border-pink-100 sticky top-[38px] z-40">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
+            <a href="#profil" class="flex items-center gap-2.5 shrink-0">
+                <img id="nav-logo" src="ruanglima.logo.jpg" alt="ruangLima coffee" class="h-9 w-auto rounded-lg object-contain bg-black px-1.5 py-0.5 border border-pink-500/20">
+                <div class="hidden sm:flex flex-col leading-tight">
+                    <span class="text-sm font-extrabold tracking-wide text-zinc-900">
+                        ruangLima coffee
+                    </span>
+                    <span class="text-[10px] font-semibold text-pink-600 uppercase tracking-wider">Medan • 100% Arabica</span>
+                </div>
+            </a>
+            <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
+                <a href="#profil" class="text-xs font-bold px-3 py-1.5 rounded-full bg-pink-100 text-pink-700 whitespace-nowrap transition">Profil</a>
+                <a href="#menu" class="text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-pink-100 text-zinc-800 whitespace-nowrap transition">Menu</a>
+                <a href="#promo" class="text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-pink-100 text-zinc-800 whitespace-nowrap transition">Promo</a>
+                <a href="#galeri" class="text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-pink-100 text-zinc-800 whitespace-nowrap transition">Galeri</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. TAMPILAN PERTAMA: PROFIL & LATAR BELAKANG TOKO -->
+    <section id="profil" class="max-w-4xl mx-auto px-4 pt-6 pb-8">
+        <div class="bg-white rounded-[28px] shadow-sm border border-pink-100 overflow-hidden">
+            <div class="bg-[#111113] text-white p-6 sm:p-10 text-center relative overflow-hidden">
+                <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-pink-600/25 blur-3xl"></div>
+                <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-pink-500/15 blur-3xl"></div>
+
+                <div class="relative z-10 flex flex-col items-center">
+                    <img id="sig-logo" src="rvc.logo.jpg" alt="RVC Signature" class="h-14 w-14 rounded-full object-cover border-2 border-pink-500/60 shadow-lg mb-4">
+
+                    <span class="inline-block bg-pink-500/15 border border-pink-500/30 text-pink-300 text-[11px] font-bold px-3.5 py-1 rounded-full uppercase tracking-widest">
+                        Selamat Datang di ruangLima coffee
+                    </span>
+
+                    <img id="hero-logo" src="ruanglima.logo.jpg" alt="ruangLima coffee Medan" class="mt-4 h-16 sm:h-20 w-auto object-contain rounded-xl bg-black/50 px-3 py-1.5 border border-white/10">
+
+                    <p class="text-zinc-300 text-sm sm:text-base mt-3 max-w-xl mx-auto leading-relaxed">
+                        Ngopi enak gak harus mahal — <span class="text-pink-400 font-semibold">100% biji kopi Arabica</span> pilihan & racikan non-coffee creamy untuk menemani harimu.
+                    </p>
+
+                    <!-- INDIKATOR STATUS CEPAT -->
+                    <div class="mt-5 inline-flex items-center gap-2 bg-white/10 border border-white/15 px-4 py-2 rounded-full text-xs font-bold">
+                        <span id="profil-status-dot" class="w-2.5 h-2.5 rounded-full bg-zinc-400"></span>
+                        <span id="profil-status-text">Memuat status toko...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LATAR BELAKANG TOKO -->
+            <div class="p-6 sm:p-8">
+                <h2 class="text-lg sm:text-xl font-extrabold text-zinc-900 mb-3">Kenapa <span class="text-pink-600">ruangLima coffee</span> Ada?</h2>
+                <p class="text-sm text-zinc-600 leading-relaxed mb-3">
+                    <strong>ruangLima coffee</strong> hadir dari keinginan sederhana: menghadirkan kopi <strong>100% Arabica</strong> berkualitas dan minuman creamy yang ramah di kantong mahasiswa maupun pekerja di Medan. Kami percaya secangkir kopi enak seharusnya bisa dinikmati siapa saja, setiap hari, tanpa harus mahal.
+                </p>
+                <p class="text-sm text-zinc-600 leading-relaxed mb-6">
+                    Kamu bisa langsung mampir ke gerai offline kami atau memesan dengan praktis lewat <strong>ShopeeFood</strong>.
+                </p>
+
+                <!-- TOMBOL NAVIGASI UTAMA -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <a href="#menu" class="bg-pink-600 hover:bg-pink-700 text-white text-center font-bold text-xs sm:text-sm py-3 px-3 rounded-full shadow-sm transition">
+                        ☕ Lihat Menu
+                    </a>
+                    <a href="#promo" class="bg-zinc-900 hover:bg-zinc-800 text-white text-center font-bold text-xs sm:text-sm py-3 px-3 rounded-full shadow-sm transition">
+                        🎉 Promo Offline & Online
+                    </a>
+                    <a href="#galeri" class="bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 text-center font-bold text-xs sm:text-sm py-3 px-3 rounded-full transition">
+                        📸 Kirim Foto/Video
+                    </a>
+                    <a id="profil-ig-btn" href="https://www.instagram.com/ruanglima_coffee?avpt=MWlibXFwOGdqbnVjag==" target="_blank" class="bg-white hover:bg-pink-50 text-zinc-900 border border-zinc-200 text-center font-bold text-xs sm:text-sm py-3 px-3 rounded-full transition">
+                        ✨ Instagram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. BAGIAN PROMO (OFFLINE & ONLINE) -->
+    <section id="promo" class="max-w-4xl mx-auto px-4 py-6">
+        <div class="mb-4">
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-pink-600">Penawaran</span>
+            <h2 class="text-2xl font-extrabold text-zinc-900">🎉 Promo Tersedia</h2>
+            <p class="text-xs text-zinc-500">Pilih promo sesuai cara pembelianmu: langsung di tempat (Offline) atau lewat ShopeeFood (Online).</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Promo Offline -->
+            <div class="bg-white border border-pink-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="inline-block bg-pink-50 text-pink-700 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        🏪 Promo Toko Offline
+                    </span>
+                    <h3 class="text-lg font-extrabold text-zinc-900 mt-3">Khusus Pembelian di Tempat</h3>
+                    <p id="teks-promo-offline" class="text-sm text-zinc-600 mt-2 leading-relaxed">
+                        Kirim foto/video pengalaman ngopimu di menu Galeri. Setelah disetujui admin, kamu dapat voucher diskon 10% (RUANGLIMA10) khusus pembelian langsung di toko offline!
+                    </p>
+                </div>
+                <a href="#galeri" class="mt-5 inline-block text-center bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold px-4 py-3 rounded-full transition">
+                    Kirim Foto/Video untuk Voucher 10% →
+                </a>
+            </div>
+
+            <!-- Promo Online -->
+            <div class="bg-white border border-zinc-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="inline-block bg-zinc-900 text-pink-300 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        🛍️ Promo Toko Online
+                    </span>
+                    <h3 class="text-lg font-extrabold text-zinc-900 mt-3">Khusus ShopeeFood</h3>
+                    <p id="teks-promo-online" class="text-sm text-zinc-600 mt-2 leading-relaxed">
+                        Cek toko online ruangLima coffee di ShopeeFood untuk klaim voucher diskon menu & potongan ongkir saat checkout!
+                    </p>
+                </div>
+                <a id="promo-shopee-btn" href="https://shopee.co.id/universal-link/now-food/shop/23502213?deep_and_deferred=1&shareChannel=copy_link" target="_blank" class="mt-5 inline-block text-center bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold px-4 py-3 rounded-full transition">
+                    Buka ShopeeFood →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. KATALOG MENU (4 KATEGORI MINUMAN + 1 KATEGORI MAKANAN) -->
+    <section id="menu" class="max-w-4xl mx-auto px-4 py-6">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2 mb-4">
+            <div>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-pink-600">Katalog</span>
+                <h2 class="text-2xl font-extrabold text-zinc-900">📋 Menu ruangLima coffee</h2>
+                <p class="text-xs text-zinc-500">Keterangan: <strong>C/H</strong> = Cold / Hot • <strong>C</strong> = Cold Only</p>
+            </div>
+            <span id="jumlah-menu" class="self-start sm:self-auto text-xs bg-pink-100 text-pink-700 font-bold px-3.5 py-1.5 rounded-full">0 Menu</span>
+        </div>
+
+        <!-- TOMBOL KATEGORI -->
+        <div id="category-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-2">
+            <button data-kategori="Coffee Series" onclick="filterMenu('Coffee Series')" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-pink-600 text-white shadow-sm transition">
+                ☕ Coffee Series
+            </button>
+            <button data-kategori="ruangLima Series" onclick="filterMenu('ruangLima Series')" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white text-zinc-800 border border-pink-100 hover:border-pink-300 transition">
+                ⭐ ruangLima Series
+            </button>
+            <button data-kategori="Latte Coffee Series" onclick="filterMenu('Latte Coffee Series')" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white text-zinc-800 border border-pink-100 hover:border-pink-300 transition">
+                🥛 Latte Coffee Series
+            </button>
+            <button data-kategori="Non Coffee" onclick="filterMenu('Non Coffee')" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white text-zinc-800 border border-pink-100 hover:border-pink-300 transition">
+                🍵 Non Coffee
+            </button>
+            <button data-kategori="Makanan" onclick="filterMenu('Makanan')" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white text-zinc-800 border border-pink-100 hover:border-pink-300 transition">
+                🍜 Makanan
+            </button>
+        </div>
+
+        <div id="menu-container" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Diisi otomatis dari Firebase / menu bawaan -->
+        </div>
+    </section>
+
+    <!-- 5. GALERI & FORM KIRIM FOTO/VIDEO (PELANGGAN & ADMIN) -->
+    <section id="galeri" class="max-w-4xl mx-auto px-4 py-6">
+        <div class="mb-4">
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-pink-600">Komunitas</span>
+            <h2 class="text-2xl font-extrabold text-zinc-900">📸 Galeri & Momen Ngopi</h2>
+            <p class="text-xs text-zinc-500">
+                Bagikan foto atau video ngopimu! Setelah <strong>dikonfirmasi admin</strong>, postingan akan tampil di sini dan kamu berhak atas <strong>voucher diskon 10% (RUANGLIMA10)</strong> khusus pembelian <strong>langsung di toko offline</strong>.
+            </p>
+        </div>
+
+        <!-- FORM KIRIM POSTINGAN -->
+        <div class="bg-white rounded-3xl shadow-sm border border-pink-100 p-6 mb-6">
+            <h3 class="text-sm font-extrabold text-zinc-900 mb-3">Kirim Foto atau Video Kamu</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                <input type="text" id="post-nama" placeholder="Nama kamu (cth: Dinda)" class="text-xs border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pink-500">
+                <select id="post-tipe" class="text-xs border border-zinc-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pink-500 bg-white">
+                    <option value="foto">📷 Foto (Link Gambar)</option>
+                    <option value="video">🎥 Video (Link MP4 / YouTube)</option>
+                </select>
+            </div>
+            <input type="text" id="post-media-url" placeholder="Tempel link foto/video (https://...)" class="w-full text-xs border border-zinc-200 rounded-xl px-3.5 py-2.5 mb-3 focus:outline-none focus:border-pink-500">
+            <textarea id="post-caption" rows="2" placeholder="Tulis cerita atau ulasan singkat..." class="w-full text-xs border border-zinc-200 rounded-xl px-3.5 py-2.5 mb-3 focus:outline-none focus:border-pink-500"></textarea>
+            <button onclick="kirimPostingan()" class="bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs px-5 py-2.5 rounded-full transition">
+                🚀 Kirim untuk Konfirmasi Admin
+            </button>
+            <p class="text-[11px] text-zinc-500 mt-2">
+                *Diskon 10% (kode: <strong>RUANGLIMA10</strong>) hanya berlaku untuk pembelian di <strong>toko offline</strong> setelah postingan disetujui admin.
+            </p>
+        </div>
+
+        <!-- DAFTAR GALERI YANG SUDAH DISETUJUI -->
+        <div id="galeri-container" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Diisi otomatis dari Firebase -->
+        </div>
+    </section>
+
+    <!-- 6. PANEL ADMIN (TERKUNCI PIN) -->
+    <section id="admin-panel" class="hidden max-w-4xl mx-auto px-4 py-6">
+        <div class="bg-[#111113] text-white rounded-3xl p-6 shadow-2xl border border-pink-500/30 space-y-6">
+            <div class="flex justify-between items-center border-b border-zinc-800 pb-3">
+                <h3 class="font-extrabold text-pink-400 text-base">🔐 Panel Admin ruangLima coffee</h3>
+                <button onclick="tutupAdmin()" class="text-xs bg-zinc-800 px-3 py-1.5 rounded-full text-zinc-300 hover:text-white">Tutup ✕</button>
+            </div>
+
+            <!-- A. STATUS TOKO -->
+            <div>
+                <h4 class="text-xs font-bold text-pink-300 uppercase tracking-wider mb-2">1. Status Toko (Real-Time)</h4>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="ubahStatusToko('BUKA')" class="px-4 py-2 rounded-full text-xs font-bold bg-emerald-600 hover:bg-emerald-500">🟢 SET TOKO BUKA</button>
+                    <button onclick="ubahStatusToko('TUTUP')" class="px-4 py-2 rounded-full text-xs font-bold bg-rose-600 hover:bg-rose-500">🔴 SET TOKO TUTUP</button>
+                </div>
+            </div>
+
+            <!-- B. UPDATE LINK SHOPEEFOOD & INSTAGRAM -->
+            <div class="border-t border-zinc-800 pt-4 space-y-3">
+                <h4 class="text-xs font-bold text-pink-300 uppercase tracking-wider">2. Update Link ShopeeFood & Instagram</h4>
+                <div>
+                    <label class="text-[11px] text-zinc-400 block mb-1">Link ShopeeFood:</label>
+                    <input type="text" id="admin-link-shopee" class="w-full text-zinc-900 text-xs px-3 py-2 rounded-xl" placeholder="https://shopee.co.id/...">
+                </div>
+                <div>
+                    <label class="text-[11px] text-zinc-400 block mb-1">Link Instagram:</label>
+                    <input type="text" id="admin-link-ig" class="w-full text-zinc-900 text-xs px-3 py-2 rounded-xl" placeholder="https://www.instagram.com/...">
+                </div>
+                <button onclick="simpanLinkAdmin()" class="bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs px-4 py-2 rounded-full">
+                    🔗 Simpan Link Toko
+                </button>
+            </div>
+
+            <!-- C. UPDATE TEKS PROMO OFFLINE & ONLINE -->
+            <div class="border-t border-zinc-800 pt-4 space-y-3">
+                <h4 class="text-xs font-bold text-pink-300 uppercase tracking-wider">3. Update Promo Offline & Online</h4>
+                <div>
+                    <label class="text-[11px] text-zinc-400 block mb-1">Teks Promo Offline (di tempat):</label>
+                    <input type="text" id="admin-promo-offline" class="w-full text-zinc-900 text-xs px-3 py-2 rounded-xl" placeholder="Contoh: Beli 2 gratis 1 khusus pembelian di tempat!">
+                </div>
+                <div>
+                    <label class="text-[11px] text-zinc-400 block mb-1">Teks Promo Online (ShopeeFood):</label>
+                    <input type="text" id="admin-promo-online" class="w-full text-zinc-900 text-xs px-3 py-2 rounded-xl" placeholder="Contoh: Diskon 20% khusus checkout ShopeeFood!">
+                </div>
+                <button onclick="simpanPromoAdmin()" class="bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs px-4 py-2 rounded-full">
+                    💾 Simpan Teks Promo
+                </button>
+            </div>
+
+            <!-- D. TAMBAH / EDIT / HAPUS MENU & GAMBAR -->
+            <div class="border-t border-zinc-800 pt-4 space-y-3">
+                <div class="flex justify-between items-center">
+                    <h4 id="admin-menu-form-title" class="text-xs font-bold text-pink-300 uppercase tracking-wider">4. Tambah Menu Baru / Update Gambar</h4>
+                    <button id="admin-menu-cancel-edit" onclick="batalEditMenu()" class="hidden text-[11px] text-pink-300 underline">Batal Edit</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input type="text" id="admin-menu-nama" placeholder="Nama Menu" class="text-zinc-900 text-xs px-3 py-2 rounded-xl">
+                    <select id="admin-menu-kategori" class="text-zinc-900 text-xs px-3 py-2 rounded-xl bg-white">
+                        <option value="Coffee Series">Coffee Series</option>
+                        <option value="ruangLima Series">ruangLima Series</option>
+                        <option value="Latte Coffee Series">Latte Coffee Series</option>
+                        <option value="Non Coffee">Non Coffee</option>
+                        <option value="Makanan">Makanan</option>
+                    </select>
+                    <input type="text" id="admin-menu-varian" placeholder="Varian (cth: C/H atau C)" class="text-zinc-900 text-xs px-3 py-2 rounded-xl">
+                    <input type="text" id="admin-menu-harga" placeholder="Harga (cth: Rp 15.000)" class="text-zinc-900 text-xs px-3 py-2 rounded-xl">
+                </div>
+                <input type="text" id="admin-menu-gambar" placeholder="Link Gambar Produk (https://...)" class="w-full text-zinc-900 text-xs px-3 py-2 rounded-xl">
+                <input type="text" id="admin-menu-deskripsi" placeholder="Deskripsi singkat menu" class="w-full text-zinc-900 text-xs px-3 py-2 rounded-xl">
+                <div class="flex flex-wrap gap-2">
+                    <button id="admin-menu-submit" onclick="simpanMenuAdmin()" class="bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs px-4 py-2 rounded-full">
+                        ➕ Simpan Menu ke Website
+                    </button>
+                    <button onclick="sinkronkanMenuDefault()" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs px-4 py-2 rounded-full border border-zinc-700">
+                        ↻ Muat Menu Awal ke Database
+                    </button>
+                </div>
+
+                <div class="pt-3">
+                    <p class="text-[11px] text-zinc-400 mb-2">Daftar Menu Tersimpan (Klik Edit untuk ganti gambar/harga atau Hapus):</p>
+                    <div id="admin-menu-list" class="max-h-64 overflow-y-auto space-y-2 text-xs pr-1">
+                        <p class="text-zinc-400">Memuat daftar menu...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- E. ANTREAN KONFIRMASI FOTO/VIDEO PELANGGAN -->
+            <div class="border-t border-zinc-800 pt-4">
+                <h4 class="text-xs font-bold text-pink-300 uppercase tracking-wider mb-3">5. Konfirmasi Kiriman Foto/Video (Pending)</h4>
+                <div id="admin-pending-list" class="space-y-3 text-xs">
+                    <p class="text-zinc-400">Belum ada kiriman yang menunggu konfirmasi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="max-w-4xl mx-auto px-4 mt-8 pt-6 border-t border-pink-100 text-center text-xs text-zinc-500">
+        <p>© 2026 ruangLima coffee Medan • 100% Arabica.</p>
+        <button onclick="bukaPanelAdmin()" class="mt-3 text-zinc-400 hover:text-pink-600 underline">
+            🔒 Login Admin Pemilik Toko
+        </button>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getDatabase, ref, onValue, update, push, remove, set } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+        const PENGATURAN_DEFAULT = {
+            pinAdmin: "1234",
+            linkShopeeFood: "https://shopee.co.id/universal-link/now-food/shop/23502213?deep_and_deferred=1&shareChannel=copy_link",
+            linkInstagram: "https://www.instagram.com/ruanglima_coffee?avpt=MWlibXFwOGdqbnVjag==",
+            kodeVoucherOffline: "RUANGLIMA10",
+            logoUtama: "ruanglima.logo.jpg",
+            logoSignature: "rvc.logo.jpg"
+        };
+
+        let pengaturanAktif = { ...PENGATURAN_DEFAULT };
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA48kL0EYGojf3pYQ_gNVcUeFp6WzJ72e8",
+            authDomain: "ruang-lima-coffee.firebaseapp.com",
+            databaseURL: "https://ruang-lima-coffee-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "ruang-lima-coffee",
+            storageBucket: "ruang-lima-coffee.firebasestorage.app",
+            messagingSenderId: "1014957566521",
+            appId: "1:1014957566521:web:47223819c8fa85726abbe8"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // MENU BAWAAN (4 Kategori Minuman + 1 Kategori Makanan)
+        const MENU_DEFAULT = [
+            { nama: "Blackberry", kategori: "Coffee Series", varian: "Cold (C)", harga: "Rp 15.000", deskripsi: "Americano full Arabica dengan perpaduan rasa strawberry yang segar.", gambar: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Peachcano", kategori: "Coffee Series", varian: "Cold (C)", harga: "Rp 15.000", deskripsi: "Americano Arabica dengan manis segarnya buah peach.", gambar: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Applecano Manis", kategori: "Coffee Series", varian: "Cold (C)", harga: "Rp 15.000", deskripsi: "Perpaduan Americano dengan perasa apel manis yang menyegarkan.", gambar: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Orange Peach", kategori: "Coffee Series", varian: "Cold (C)", harga: "Rp 18.000", deskripsi: "Jus jeruk dan syrup peach dengan tambahan single espresso Arabica.", gambar: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Americano", kategori: "ruangLima Series", varian: "Cold / Hot (C/H)", harga: "Rp 15.000", deskripsi: "Kopi hitam klasik ruangLima 100% Arabica.", gambar: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Sanger", kategori: "ruangLima Series", varian: "Cold / Hot (C/H)", harga: "Rp 15.000", deskripsi: "Sanger khas Medan racikan pas ruangLima.", gambar: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Cold Brew", kategori: "ruangLima Series", varian: "Cold Only (C)", harga: "Rp 15.000", deskripsi: "Kopi seduh dingin yang halus dan menyegarkan.", gambar: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Special RVC", kategori: "Latte Coffee Series", varian: "Cold / Hot (C/H)", harga: "Rp 18.000", deskripsi: "Menu latte spesial racikan ruangLima yang creamy.", gambar: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Kosuren", kategori: "Latte Coffee Series", varian: "Cold / Hot (C/H)", harga: "Rp 15.000", deskripsi: "Kopi susu aren creamy andalan ruangLima.", gambar: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Butterscotch", kategori: "Latte Coffee Series", varian: "Cold / Hot (C/H)", harga: "Rp 18.000", deskripsi: "Latte lembut dengan cita rasa butterscotch.", gambar: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Salt Caramel", kategori: "Latte Coffee Series", varian: "Cold / Hot (C/H)", harga: "Rp 18.000", deskripsi: "Perpaduan karamel manis dan sentuhan gurih garam.", gambar: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Dirty Matcha", kategori: "Latte Coffee Series", varian: "Cold / Hot (C/H)", harga: "Rp 15.000", deskripsi: "Matcha creamy dipadukan dengan shot espresso.", gambar: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Strawberry Latte", kategori: "Latte Coffee Series", varian: "Cold / Hot (C/H)", harga: "Rp 15.000", deskripsi: "Latte dengan rasa strawberry yang manis segar.", gambar: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Matcha Latte", kategori: "Non Coffee", varian: "Cold / Hot (C/H)", harga: "Rp 15.000", deskripsi: "Matcha creamy pilihan tanpa kopi.", gambar: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Berry Matcha", kategori: "Non Coffee", varian: "Cold Only (C)", harga: "Rp 15.000", deskripsi: "Perpaduan berry segar dan matcha creamy.", gambar: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Strawberry Milk", kategori: "Non Coffee", varian: "Cold Only (C)", harga: "Rp 15.000", deskripsi: "Susu segar dengan rasa strawberry manis creamy.", gambar: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Taro", kategori: "Non Coffee", varian: "Cold / Hot (C/H)", harga: "Rp 15.000", deskripsi: "Minuman taro lembut dan manis pas.", gambar: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Lemon Tea", kategori: "Non Coffee", varian: "Cold / Hot (C/H)", harga: "Rp 15.000", deskripsi: "Teh lemon segar pelepas dahaga.", gambar: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Sweet Apple", kategori: "Non Coffee", varian: "Cold / Hot (C/H)", harga: "Rp 15.000", deskripsi: "Minuman rasa apel manis yang segar.", gambar: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80" },
+            { nama: "Snack / Makanan Pendamping", kategori: "Makanan", varian: "Ready", harga: "Rp 10.000", deskripsi: "Tambahkan daftar makanan/angkringanmu lewat Panel Admin.", gambar: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        let menuEntries = MENU_DEFAULT.map((m, i) => [`default_${i}`, m]);
+        let menuDariDatabase = false;
+        let menuTambahanEntries = [];
+        let idMenuSedangDiedit = null;
+        let kategoriAktif = 'Coffee Series';
+
+        // --- FUNGSI LINK & LOGO ---
+        function terapkanLinkToko() {
+            document.getElementById('profil-ig-btn').href = pengaturanAktif.linkInstagram;
+            document.getElementById('promo-shopee-btn').href = pengaturanAktif.linkShopeeFood;
+            document.getElementById('nav-logo').src = pengaturanAktif.logoUtama;
+            document.getElementById('hero-logo').src = pengaturanAktif.logoUtama;
+            document.getElementById('sig-logo').src = pengaturanAktif.logoSignature;
+            document.querySelectorAll('.menu-shopee-link').forEach(el => {
+                el.href = pengaturanAktif.linkShopeeFood;
+            });
+            document.getElementById('admin-link-shopee').value = pengaturanAktif.linkShopeeFood;
+            document.getElementById('admin-link-ig').value = pengaturanAktif.linkInstagram;
+        }
+
+        // --- FUNGSI MENU ---
+        window.filterMenu = function(kategori) {
+            kategoriAktif = kategori;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.kategori === kategori) {
+                    btn.className = "filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-pink-600 text-white shadow-sm transition";
+                } else {
+                    btn.className = "filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-white text-zinc-800 border border-pink-100 hover:border-pink-300 transition";
+                }
+            });
+            renderMenu();
+        };
+
+        function gabungkanMenu() {
+            if (menuDariDatabase) {
+                return menuEntries;
+            }
+            return [...menuEntries, ...menuTambahanEntries];
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            const jumlahMenu = document.getElementById('jumlah-menu');
+            const semua = gabungkanMenu();
+            const hasil = semua.filter(([, m]) => m.kategori === kategoriAktif);
+            jumlahMenu.innerText = `${hasil.length} Menu`;
+            container.innerHTML = '';
+
+            if (hasil.length === 0) {
+                container.innerHTML = `<p class="text-xs text-zinc-500 col-span-full">Belum ada menu pada kategori ini.</p>`;
+                return;
+            }
+
+            hasil.forEach(([, item]) => {
+                container.innerHTML += `
+                <div class="bg-white rounded-3xl shadow-sm overflow-hidden border border-pink-100 flex flex-col justify-between hover:shadow-md transition">
+                    <div class="h-44 bg-pink-50 relative overflow-hidden">
+                        <img src="${item.gambar}" alt="${item.nama}" onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80'" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-zinc-900/75 text-pink-200 px-2.5 py-1 rounded-full text-[10px] font-semibold">${item.kategori}</span>
+                        <span class="absolute bottom-3 right-3 bg-zinc-900/85 text-white px-2.5 py-0.5 rounded-full text-[10px] font-bold">${item.varian}</span>
+                    </div>
+                    <div class="p-4 flex-1">
+                        <h3 class="text-base font-extrabold text-zinc-900">${item.nama}</h3>
+                        <p class="text-zinc-600 text-xs mt-1 leading-relaxed">${item.deskripsi || ''}</p>
+                    </div>
+                    <div class="bg-[#FAF7F5] px-4 py-3 flex justify-between items-center border-t border-pink-100/80">
+                        <span class="text-base font-black text-pink-600">${item.harga}</span>
+                        <a href="${pengaturanAktif.linkShopeeFood}" target="_blank" class="menu-shopee-link text-[11px] bg-zinc-900 hover:bg-pink-600 text-white font-bold px-3.5 py-1.5 rounded-full transition">
+                            Pesan ShopeeFood
+                        </a>
+                    </div>
+                </div>`;
+            });
+
+            renderAdminMenuList();
+        }
+
+        function renderAdminMenuList() {
+            const listEl = document.getElementById('admin-menu-list');
+            if (!listEl) return;
+
+            if (!menuDariDatabase) {
+                listEl.innerHTML = `<p class="text-pink-300">Menu masih memakai daftar bawaan. Klik <strong>Muat Menu Awal ke Database</strong> agar bisa diedit/dihapus langsung dari admin.</p>`;
+                return;
+            }
+
+            if (menuEntries.length === 0) {
+                listEl.innerHTML = `<p class="text-zinc-400">Belum ada menu di database.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = menuEntries.map(([id, item]) => `
+                <div class="bg-zinc-900 rounded-xl px-3 py-2 flex items-center justify-between gap-2 border border-zinc-800">
+                    <div class="min-w-0">
+                        <p class="font-bold text-white truncate">${item.nama} <span class="text-pink-400">(${item.harga})</span></p>
+                        <p class="text-[10px] text-zinc-400">${item.kategori} • ${item.varian}</p>
+                    </div>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button onclick="mulaiEditMenu('${id}')" class="bg-pink-600 hover:bg-pink-500 text-white font-bold px-2.5 py-1 rounded-lg">Edit</button>
+                        <button onclick="hapusMenuDatabase('${id}')" class="bg-rose-700 hover:bg-rose-600 text-white font-bold px-2.5 py-1 rounded-lg">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- FUNGSI GALERI & MODERASI ---
+        window.kirimPostingan = function() {
+            const nama = document.getElementById('post-nama').value.trim();
+            const tipe = document.getElementById('post-tipe').value;
+            const mediaUrl = document.getElementById('post-media-url').value.trim();
+            const caption = document.getElementById('post-caption').value.trim();
+
+            if (!nama || !mediaUrl) {
+                return alert("Nama dan link foto/video wajib diisi.");
+            }
+
+            push(ref(db, 'galeri'), {
+                nama, tipe, mediaUrl, caption,
+                status: 'pending',
+                waktu: new Date().toISOString()
+            }).then(() => {
+                alert("Terima kasih! Postinganmu sudah terkirim dan menunggu konfirmasi admin. Jika disetujui, kamu berhak menggunakan voucher diskon 10% (RUANGLIMA10) khusus pembelian di toko offline.");
+                document.getElementById('post-nama').value = '';
+                document.getElementById('post-media-url').value = '';
+                document.getElementById('post-caption').value = '';
+            }).catch(err => alert("Gagal mengirim: " + err.message));
+        };
+
+        window.setujuiPostingan = function(id) {
+            update(ref(db, 'galeri/' + id), { status: 'approved' })
+                .then(() => alert("Postingan disetujui & tampil di galeri publik!"))
+                .catch(err => alert("Gagal menyetujui: " + err.message));
+        };
+
+        window.hapusPostingan = function(id) {
+            if (!confirm("Hapus kiriman ini?")) return;
+            remove(ref(db, 'galeri/' + id))
+                .catch(err => alert("Gagal menghapus: " + err.message));
+        };
+
+        function renderGaleri(dataGaleri) {
+            const pubContainer = document.getElementById('galeri-container');
+            const pendingContainer = document.getElementById('admin-pending-list');
+            pubContainer.innerHTML = '';
+            pendingContainer.innerHTML = '';
+
+            if (!dataGaleri) {
+                pubContainer.innerHTML = `<p class="text-xs text-zinc-500 col-span-full">Belum ada postingan galeri. Jadilah yang pertama mengirim foto/video!</p>`;
+                pendingContainer.innerHTML = `<p class="text-zinc-400">Belum ada kiriman yang menunggu konfirmasi.</p>`;
+                return;
+            }
+
+            const entries = Object.entries(dataGaleri).reverse();
+            const approved = entries.filter(([, p]) => p.status === 'approved');
+            const pending = entries.filter(([, p]) => p.status === 'pending');
+
+            if (approved.length === 0) {
+                pubContainer.innerHTML = `<p class="text-xs text-zinc-500 col-span-full">Belum ada postingan yang disetujui admin.</p>`;
+            } else {
+                approved.forEach(([, p]) => {
+                    const mediaHtml = p.tipe === 'video'
+                        ? `<a href="${p.mediaUrl}" target="_blank" class="flex items-center justify-center h-44 bg-zinc-900 text-pink-300 text-xs font-bold">🎥 Klik untuk Putar Video →</a>`
+                        : `<img src="${p.mediaUrl}" alt="${p.nama}" class="w-full h-44 object-cover">`;
+
+                    pubContainer.innerHTML += `
+                    <div class="bg-white rounded-3xl shadow-sm overflow-hidden border border-pink-100">
+                        ${mediaHtml}
+                        <div class="p-4">
+                            <div class="flex justify-between items-center gap-2 mb-1">
+                                <span class="font-extrabold text-sm text-zinc-900">${p.nama}</span>
+                                <span class="text-[10px] bg-pink-50 text-pink-700 font-bold px-2 py-0.5 rounded-full">✓ Terverifikasi</span>
+                            </div>
+                            <p class="text-xs text-zinc-600 mb-2">${p.caption || ''}</p>
+                            <div class="bg-pink-50/70 border border-pink-200/80 rounded-xl px-3 py-1.5 text-[11px] text-pink-900">
+                                🎟️ Voucher Offline: <strong>${pengaturanAktif.kodeVoucherOffline}</strong> (Diskon 10% di tempat)
+                            </div>
+                        </div>
+                    </div>`;
+                });
+            }
+
+            if (pending.length === 0) {
+                pendingContainer.innerHTML = `<p class="text-zinc-400">Belum ada kiriman yang menunggu konfirmasi.</p>`;
+            } else {
+                pending.forEach(([id, p]) => {
+                    pendingContainer.innerHTML += `
+                    <div class="bg-zinc-900 rounded-xl p-3 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <p class="font-bold text-pink-300">${p.nama} <span class="text-zinc-400 font-normal">(${p.tipe})</span></p>
+                            <p class="text-zinc-300 mt-0.5">${p.caption || '-'}</p>
+                            <a href="${p.mediaUrl}" target="_blank" class="text-sky-400 underline break-all">${p.mediaUrl}</a>
+                        </div>
+                        <div class="flex gap-2 shrink-0">
+                            <button onclick="setujuiPostingan('${id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg font-bold">Setujui</button>
+                            <button onclick="hapusPostingan('${id}')" class="bg-rose-700 hover:bg-rose-600 text-white px-3 py-1.5 rounded-lg font-bold">Tolak</button>
+                        </div>
+                    </div>`;
+                });
+            }
+        }
+
+        // --- FUNGSI ADMIN ---
+        window.bukaPanelAdmin = function() {
+            const pin = prompt("Masukkan PIN Admin ruangLima coffee:");
+            if (pin === pengaturanAktif.pinAdmin) {
+                terapkanLinkToko();
+                document.getElementById('admin-panel').classList.remove('hidden');
+                document.getElementById('admin-panel').scrollIntoView();
+            } else if (pin !== null) {
+                alert("PIN salah!");
+            }
+        };
+
+        window.tutupAdmin = function() {
+            document.getElementById('admin-panel').classList.add('hidden');
+        };
+
+        window.ubahStatusToko = function(kondisi) {
+            update(ref(db, 'statusToko'), { kondisi, waktuUpdate: new Date().toISOString() })
+                .then(() => alert("Status toko berhasil diubah menjadi: " + kondisi))
+                .catch(err => alert("Gagal: " + err.message));
+        };
+
+        window.simpanLinkAdmin = function() {
+            const linkShopeeFood = document.getElementById('admin-link-shopee').value.trim();
+            const linkInstagram = document.getElementById('admin-link-ig').value.trim();
+            if (!linkShopeeFood || !linkInstagram) return alert("Link ShopeeFood dan Instagram wajib diisi.");
+
+            update(ref(db, 'pengaturan'), { linkShopeeFood, linkInstagram })
+                .then(() => alert("Link ShopeeFood & Instagram berhasil diperbarui!"))
+                .catch(err => alert("Gagal: " + err.message));
+        };
+
+        window.simpanPromoAdmin = function() {
+            const promoOffline = document.getElementById('admin-promo-offline').value.trim();
+            const promoOnline = document.getElementById('admin-promo-online').value.trim();
+            const payload = {};
+            if (promoOffline) payload.promoOffline = promoOffline;
+            if (promoOnline) payload.promoOnline = promoOnline;
+            if (Object.keys(payload).length === 0) return alert("Isi minimal salah satu teks promo.");
+
+            update(ref(db, 'promo'), payload)
+                .then(() => alert("Teks promo berhasil diperbarui!"))
+                .catch(err => alert("Gagal: " + err.message));
+        };
+
+        window.sinkronkanMenuDefault = function() {
+            const payload = {};
+            MENU_DEFAULT.forEach((item, idx) => {
+                payload[`m_${idx + 1}`] = item;
+            });
+            set(ref(db, 'menuKatalog'), payload)
+                .then(() => alert("Menu bawaan berhasil dimuat ke database! Sekarang kamu bisa edit atau hapus menu langsung dari Panel Admin."))
+                .catch(err => alert("Gagal: " + err.message));
+        };
+
+        window.mulaiEditMenu = function(id) {
+            const found = menuEntries.find(([k]) => k === id);
+            if (!found) return;
+            const [, item] = found;
+            idMenuSedangDiedit = id;
+            document.getElementById('admin-menu-nama').value = item.nama || '';
+            document.getElementById('admin-menu-kategori').value = item.kategori || 'Coffee Series';
+            document.getElementById('admin-menu-varian').value = item.varian || '';
+            document.getElementById('admin-menu-harga').value = item.harga || '';
+            document.getElementById('admin-menu-gambar').value = item.gambar || '';
+            document.getElementById('admin-menu-deskripsi').value = item.deskripsi || '';
+            document.getElementById('admin-menu-form-title').innerText = `4. Edit Menu: ${item.nama}`;
+            document.getElementById('admin-menu-submit').innerText = "💾 Update Menu";
+            document.getElementById('admin-menu-cancel-edit').classList.remove('hidden');
+        };
+
+        window.batalEditMenu = function() {
+            idMenuSedangDiedit = null;
+            document.getElementById('admin-menu-nama').value = '';
+            document.getElementById('admin-menu-varian').value = '';
+            document.getElementById('admin-menu-harga').value = '';
+            document.getElementById('admin-menu-gambar').value = '';
+            document.getElementById('admin-menu-deskripsi').value = '';
+            document.getElementById('admin-menu-form-title').innerText = "4. Tambah Menu Baru / Update Gambar";
+            document.getElementById('admin-menu-submit').innerText = "➕ Simpan Menu ke Website";
+            document.getElementById('admin-menu-cancel-edit').classList.add('hidden');
+        };
+
+        window.simpanMenuAdmin = function() {
+            const nama = document.getElementById('admin-menu-nama').value.trim();
+            const kategori = document.getElementById('admin-menu-kategori').value;
+            const varian = document.getElementById('admin-menu-varian').value.trim() || 'C/H';
+            const harga = document.getElementById('admin-menu-harga').value.trim() || 'Rp 15.000';
+            const gambar = document.getElementById('admin-menu-gambar').value.trim() || 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80';
+            const deskripsi = document.getElementById('admin-menu-deskripsi').value.trim();
+
+            if (!nama) return alert("Nama menu wajib diisi.");
+
+            const dataMenu = { nama, kategori, varian, harga, gambar, deskripsi };
+
+            if (idMenuSedangDiedit) {
+                update(ref(db, 'menuKatalog/' + idMenuSedangDiedit), dataMenu)
+                    .then(() => {
+                        alert("Menu berhasil diperbarui!");
+                        batalEditMenu();
+                    })
+                    .catch(err => alert("Gagal: " + err.message));
+            } else if (menuDariDatabase) {
+                push(ref(db, 'menuKatalog'), dataMenu)
+                    .then(() => {
+                        alert("Menu baru berhasil ditambahkan!");
+                        batalEditMenu();
+                    })
+                    .catch(err => alert("Gagal: " + err.message));
+            } else {
+                push(ref(db, 'menuTambahan'), dataMenu)
+                    .then(() => {
+                        alert("Menu berhasil ditambahkan ke kategori " + kategori + "!");
+                        batalEditMenu();
+                    })
+                    .catch(err => alert("Gagal: " + err.message));
+            }
+        };
+
+        window.hapusMenuDatabase = function(id) {
+            if (!confirm("Hapus menu ini dari katalog?")) return;
+            remove(ref(db, 'menuKatalog/' + id))
+                .then(() => {
+                    if (idMenuSedangDiedit === id) batalEditMenu();
+                })
+                .catch(err => alert("Gagal menghapus: " + err.message));
+        };
+
+        // --- SINKRONISASI REAL-TIME FIREBASE ---
+        onValue(ref(db, 'statusToko'), (snap) => {
+            const data = snap.val();
+            const banner = document.getElementById('store-banner');
+            const dot = document.getElementById('profil-status-dot');
+            const text = document.getElementById('profil-status-text');
+            const isTutup = data && data.kondisi === 'TUTUP';
+
+            if (isTutup) {
+                banner.className = "bg-rose-700 text-white text-center py-2.5 px-4 text-xs sm:text-sm font-semibold sticky top-0 z-50 shadow-md";
+                banner.innerText = "🔴 TOKO SEDANG TUTUP • Kami akan segera buka kembali.";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-rose-400";
+                text.innerText = "Saat Ini: TUTUP";
+            } else {
+                banner.className = "bg-zinc-900 text-pink-200 text-center py-2.5 px-4 text-xs sm:text-sm font-semibold sticky top-0 z-50 shadow-md";
+                banner.innerText = "🟢 TOKO BUKA • Yuk mampir ke ruangLima coffee atau pesan lewat ShopeeFood!";
+                dot.className = "w-2.5 h-2.5 rounded-full bg-pink-500";
+                text.innerText = "Saat Ini: BUKA";
+            }
+        });
+
+        onValue(ref(db, 'pengaturan'), (snap) => {
+            const data = snap.val();
+            pengaturanAktif = {
+                ...PENGATURAN_DEFAULT,
+                ...(data || {})
+            };
+            terapkanLinkToko();
+        });
+
+        onValue(ref(db, 'promo'), (snap) => {
+            const data = snap.val();
+            if (data && data.promoOffline) {
+                document.getElementById('teks-promo-offline').innerText = data.promoOffline;
+                document.getElementById('admin-promo-offline').value = data.promoOffline;
+            }
+            if (data && data.promoOnline) {
+                document.getElementById('teks-promo-online').innerText = data.promoOnline;
+                document.getElementById('admin-promo-online').value = data.promoOnline;
+            }
+        });
+
+        onValue(ref(db, 'menuKatalog'), (snap) => {
+            const data = snap.val();
+            if (data) {
+                menuDariDatabase = true;
+                menuEntries = Object.entries(data);
+            } else {
+                menuDariDatabase = false;
+                menuEntries = MENU_DEFAULT.map((m, i) => [`default_${i}`, m]);
+            }
+            renderMenu();
+        });
+
+        onValue(ref(db, 'menuTambahan'), (snap) => {
+            const data = snap.val();
+            menuTambahanEntries = data ? Object.entries(data) : [];
+            if (!menuDariDatabase) renderMenu();
+        });
+
+        onValue(ref(db, 'galeri'), (snap) => {
+            renderGaleri(snap.val());
+        });
+
+        terapkanLinkToko();
+        renderMenu();
+    </script>
+</body>
+</html>
